@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Agenda de citas</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" >
+    <link rel="stylesheet" href="{{ asset('styles.css')}}">
 </head>
 <body>
     <h1>Agenda de citas</h1>
@@ -22,7 +24,10 @@
 
     <ul>
         @forelse ( $citas as $cita )
-            <li>{{ $cita['cliente']}}: {{ $cita['fecha']}}: {{ $cita['hora']}}
+            <li>
+                <strong>{{ $cita->cliente}}</strong>
+                {{date('d/m/Y', strtotime($cita->fecha))}}
+                {{substr($cita->hora, 0, 5)}}
                 
                 <a href="/citas/{{$cita->id}}/editar">Editar</a>
                 
