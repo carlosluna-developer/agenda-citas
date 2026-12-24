@@ -31,3 +31,18 @@ Route::delete('/citas/{cita}', function (Cita $cita){
     $cita -> delete();
     return redirect('/citas');
 });
+
+Route::get('/citas/{cita}/editar', function (Cita $cita){
+    return view('editar', ['cita'=> $cita ]);
+});
+
+Route::put('/citas/{cita}', function(Request $request, Cita $cita){
+    $datos = $request->validate([
+        'cliente' => 'required|string|max:100',
+        'fecha' => 'required|date',
+        'hora' => 'required|date_format:H:i'
+    ]);
+
+    $cita->update($datos);
+    return redirect('/citas');
+});

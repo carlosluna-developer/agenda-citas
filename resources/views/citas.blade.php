@@ -19,11 +19,15 @@
     @if ($errors->any())
         <p>{{$errors->first()}}</p>
     @endif
+
     <ul>
         @forelse ( $citas as $cita )
             <li>{{ $cita['cliente']}}: {{ $cita['fecha']}}: {{ $cita['hora']}}
+                
+                <a href="/citas/{{$cita->id}}/editar">Editar</a>
+                
                 <form action="/citas/{{$cita->id}}" method="post" style="display:inline" 
-                    onsubmit="return confirm('Eliminar esta cita?')">
+                    onsubmit="return confirm('¿Eliminar esta cita?')">
                     @csrf
                     @method('DELETE')
                     <button type="submit">Eliminar</button>
