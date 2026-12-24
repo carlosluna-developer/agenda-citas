@@ -8,9 +8,27 @@
 </head>
 <body>
     <h1>Agenda de citas</h1>
+    <form action="/citas" method="post">
+        @csrf
+        <input type="text" name="cliente" placeholder="Nombre del cliente" required>
+        <input type="date" name="fecha" required>
+        <input type="time" name="hora" required>
+        <button type="submit">Guardar cita</button>
+    </form>
+
+    @if ($errors->any())
+        <p>{{$errors->first()}}</p>
+    @endif
     <ul>
         @forelse ( $citas as $cita )
-            <li>{{ $cita['cliente']}}: {{ $cita['fecha']}}: {{ $cita['hora']}}</li>
+            <li>{{ $cita['cliente']}}: {{ $cita['fecha']}}: {{ $cita['hora']}}
+                <form action="/citas/{{$cita->id}}" method="post" style="display:inline" 
+                    onsubmit="return confirm('Eliminar esta cita?')">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit">Eliminar</button>
+                </form>
+            </li>
         @empty
             <li>No hay citas agendadas</li>
         @endforelse ()
