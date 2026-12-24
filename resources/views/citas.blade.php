@@ -9,9 +9,11 @@
 <body>
     <h1>Agenda de citas</h1>
     <ul>
-        @foreach ($citas as $cita)
+        @forelse ( $citas as $cita )
             <li>{{ $cita['cliente']}}: {{ $cita['fecha']}}: {{ $cita['hora']}}</li>
-        @endforeach
+        @empty
+            <li>No hay citas agendadas</li>
+        @endforelse ()
     </ul>
 </body>
 </html>
